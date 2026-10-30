@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition'
+define service ZSD_KUNDE08_U {
+  expose ZC_KUNDE08_U;
+  expose ZC_BESTELLUNG08_U;
+}

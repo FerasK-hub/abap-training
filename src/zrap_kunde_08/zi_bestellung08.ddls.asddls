@@ -5,7 +5,8 @@
 define view entity ZI_Bestellung08
   as select from zdb_bestel08
 
-  association to parent ZI_Kunde08 as _Kunde on $projection.KundenNr = _Kunde.KundenNr
+  association to parent ZI_Kunde08 as _Kunde 
+                on $projection.KundenNr = _Kunde.KundenNr
 
 {
   key bstnr    as BestellNr,

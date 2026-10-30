@@ -30,7 +30,6 @@ define root view entity ZI_Kunde08
       webpw    as Webpw,
       memo     as Memo,
 
-
       _Bestellungen 
 }
 
