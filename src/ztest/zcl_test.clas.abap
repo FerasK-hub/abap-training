@@ -23,5 +23,7 @@ lcl_test=>test( ).
 data(lo_t) = new lcl_test( ) .
 
 
+
+
   ENDMETHOD.
 ENDCLASS.
