@@ -1,0 +1,168 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Kunde',
+  typeNamePlural: 'Kunden',
+  title: {
+    type: #STANDARD,
+    value: 'KundenNr'
+  },
+  description: {
+    value: 'Name'
+  }
+}
+annotate entity ZC_KUNDE08_LN with
+
+{
+  @UI.facet: [
+    {
+      id: 'Kundendaten',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Kundendaten',
+      position: 10
+    },
+    {
+      id: 'Bestellungen',
+      purpose: #STANDARD,
+      type: #LINEITEM_REFERENCE,
+      label: 'Bestellungen',
+      position: 20,
+      targetElement: '_Bestellungen'
+    }
+  ]
+
+
+  @UI.lineItem: [
+    { position: 10, label: 'Kundennummer' }
+  ]
+  @UI.identification: [
+    { position: 10, label: 'Kundennummer' },
+      {
+    position: 20,
+    type: #FOR_ACTION,
+    dataAction: 'Sperren',
+    label: 'Kunde sperren'
+     }
+  ]
+  @UI.selectionField: [
+  { position: 10 }
+  ]
+  KundenNr;
+
+  @UI.lineItem: [
+    { position: 20, label: 'Name' }
+  ]
+  @UI.identification: [
+    { position: 20, label: 'Name' }
+  ]
+  @UI.selectionField: [
+  { position: 20 }
+  ]
+  Name;
+
+  @UI.lineItem: [
+    { position: 30, label: 'Vorname' }
+  ]
+  @UI.identification: [
+    { position: 30, label: 'Vorname' }
+  ]
+  Vorname;
+
+  @UI.lineItem: [
+    { position: 40, label: 'Ort' }
+  ]
+  @UI.identification: [
+    { position: 40, label: 'Ort' }
+  ]
+  @UI.selectionField: [
+  { position: 30 }
+  ]
+  Ort;
+
+  @UI.identification: [
+  { position: 50, label: 'Firma' }
+  ]
+  Firma;
+
+  @UI.identification: [
+  { position: 60, label: 'Strasse' }
+  ]
+  Strasse;
+
+  @UI.identification: [
+    { position: 70, label: 'Land' }
+  ]
+  Land;
+
+  @UI.identification: [
+  { position: 80, label: 'Plz' }
+  ]
+  Plz;
+
+  @UI.identification: [
+  { position: 90, label: 'Sperre' }
+  ]
+  Sperre;
+
+  @UI.identification: [
+  { position: 91, label: 'SperreBeschreibung' }
+  ]
+  SperreBeschreibung;
+
+  @UI.identification: [
+  { position: 100, label: 'Datum' }
+  ]
+  Datum;
+
+  @UI.identification: [
+  { position: 110, label: 'Umsatz' }
+  ]
+  Umsatz;
+
+  @UI.identification: [
+  { position: 120, label: 'Fax' }
+  ]
+  Fax;
+
+  @UI.identification: [
+  { position: 130, label: 'Telefon' }
+  ]
+  Telefon;
+
+  @UI.identification: [
+  { position: 140, label: 'Email' }
+  ]
+  Email;
+
+  @UI.identification: [
+  { position: 150, label: 'Url' }
+  ]
+  Url;
+
+  @UI.identification: [
+  { position: 160, label: 'Währung' }
+  ]
+  Waehrung;
+
+  @UI.identification: [
+  { position: 170, label: 'Sprache' }
+  ]
+  Sprache;
+
+  @UI.identification: [
+  { position: 180, label: 'Weblogin' }
+  ]
+  Weblogin;
+
+  @UI.identification: [
+  { position: 190, label: 'Webpw' }
+  ]
+  Webpw;
+
+  @UI.identification: [
+  { position: 200, label: 'Memo' }
+  ]
+  Memo;
+
+
+}

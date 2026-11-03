@@ -1,0 +1,111 @@
+managed implementation in class zbp_i_kunde08_ln unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_KUNDE08_LN //alias <alias_name>
+persistent table zdb_kunde08_ln
+draft table zdb_kunde08_ln_d
+lock master
+total etag Datum
+authorization master ( none )
+//etag master <field_name>
+late numbering
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) KundenNr, SperreBeschreibung;
+
+  validation validateEmail on save
+  {
+    create;
+    update;
+    field Email;
+  }
+
+  determine action checkEmail
+  {
+    validation validateEmail;
+  }
+
+
+  determination setLanguageByCountry on modify
+  {
+    field Land;
+  }
+
+  action Sperren result [1] $self;
+
+
+  association _Bestellungen { create; with draft; }
+
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation validateEmail;
+  }
+
+
+  mapping for zdb_kunde08_ln
+    {
+      KundenNr = kdnr;
+      Anrede   = anrede;
+      Name     = name;
+      Vorname  = vorname;
+      Firma    = firma;
+      Strasse  = strasse;
+      Ort      = ort;
+      Land     = land;
+      Plz      = plz;
+      Sperre   = sperre;
+      Datum    = datum;
+      Umsatz   = umsatz;
+      Fax      = fax;
+      Telefon  = telefon;
+      Email    = email;
+      Url      = url;
+      Waehrung = waehrung;
+      Sprache  = sprache;
+      Weblogin = weblogin;
+      Webpw    = webpw;
+      Memo     = memo;
+    }
+
+}
+
+define behavior for ZI_BESTELLUNG08_LN //alias <alias_name>
+persistent table zdb_bestel08_ln
+draft table zdb_bst08_ln_d
+lock dependent by _Kunde
+authorization dependent by _Kunde
+late numbering
+{
+  update;
+  delete;
+
+  field ( readonly ) Bstnr;
+  field ( readonly ) KundenNr;
+
+  association _Kunde { with draft; }
+
+
+action Stornieren result [1] $self;
+
+
+
+  mapping for zdb_bestel08_ln
+    {
+      Bstnr    = bstnr;
+      KundenNr = kdnr;
+      Datum    = datum;
+      Summe    = summe;
+      Rabatt   = rabatt;
+      Info     = info;
+      Status   = status;
+      Waehrung = waehrung;
+    }
+}

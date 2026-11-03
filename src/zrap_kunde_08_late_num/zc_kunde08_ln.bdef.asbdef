@@ -1,0 +1,54 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_KUNDE08_LN //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action checkEmail;
+
+  use action Sperren;
+
+
+
+  side effects
+  {
+    determine action checkEmail
+    executed on field Email
+    affects messages;
+
+    field Land affects field Sprache;
+
+
+  }
+
+
+
+
+
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _Bestellungen { create; with draft; }
+}
+
+define behavior for ZC_BESTELLUNG08_LN //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use action Stornieren;
+
+
+  use association _Kunde { with draft; }
+
+
+
+}

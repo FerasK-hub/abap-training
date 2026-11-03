@@ -1,0 +1,11 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "SAP-Objektknotentyp ZFT08_CUSTOMERS",
+    "originalLanguage": "de",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "name": "ZFT08_CUSTOMERS",
+  "sapObjectType": "ZFT08_CUSTOMERS",
+  "rootNode": true
+}

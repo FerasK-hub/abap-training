@@ -347,7 +347,7 @@ CLASS zcl_db_kun_bestell_full IMPLEMENTATION.
 
 ).
 
-    MODIFY zdb_kunde08 FROM TABLE @lt_kunden.
+    MODIFY zdb_kunde08_ln FROM TABLE @lt_kunden.
 
     out->write(
       |{ sy-dbcnt } Kunden angelegt|
@@ -584,7 +584,7 @@ CLASS zcl_db_kun_bestell_full IMPLEMENTATION.
 
 ).
 
-    MODIFY zdb_bestel08 FROM TABLE @lt_bestellungen.
+    MODIFY zdb_bestel08_ln FROM TABLE @lt_bestellungen.
 
     out->write(
       |{ sy-dbcnt } Bestellungen angelegt|

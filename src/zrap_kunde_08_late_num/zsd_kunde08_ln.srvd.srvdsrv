@@ -1,0 +1,8 @@
+@EndUserText.label: 'SD'
+define service ZSD_KUNDE08_LN {
+  expose ZC_KUNDE08_LN;
+  expose ZC_BESTELLUNG08_LN;
+  expose ZI_Sperre08VH;
+  expose ZI_Ort08VH;
+  expose ZI_Land08VH;
+}
