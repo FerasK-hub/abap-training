@@ -12,7 +12,7 @@ ENDCLASS.
 
 
 
-CLASS zcl_cumstomer08_fill IMPLEMENTATION.
+CLASS ZCL_CUMSTOMER08_FILL IMPLEMENTATION.
 
 
   METHOD if_oo_adt_classrun~main.

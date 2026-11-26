@@ -12,7 +12,7 @@ ENDCLASS.
 
 
 
-CLASS zcl_test IMPLEMENTATION.
+CLASS ZCL_TEST IMPLEMENTATION.
 
 
   METHOD if_oo_adt_classrun~main.

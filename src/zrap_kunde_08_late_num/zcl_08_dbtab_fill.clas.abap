@@ -12,7 +12,7 @@ ENDCLASS.
 
 
 
-CLASS zcl_08_dbtab_fill IMPLEMENTATION.
+CLASS ZCL_08_DBTAB_FILL IMPLEMENTATION.
 
 
   METHOD if_oo_adt_classrun~main.

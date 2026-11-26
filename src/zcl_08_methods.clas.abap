@@ -12,7 +12,7 @@ ENDCLASS.
 
 
 
-CLASS zcl_08_methods IMPLEMENTATION.
+CLASS ZCL_08_METHODS IMPLEMENTATION.
 
 
   METHOD if_oo_adt_classrun~main.
@@ -35,6 +35,3 @@ CLASS zcl_08_methods IMPLEMENTATION.
 
   ENDMETHOD.
 ENDCLASS.
-
-
-

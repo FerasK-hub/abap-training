@@ -12,7 +12,7 @@ ENDCLASS.
 
 
 
-CLASS zcl_create_nr_kunde08 IMPLEMENTATION.
+CLASS ZCL_CREATE_NR_KUNDE08 IMPLEMENTATION.
 
 
   METHOD if_oo_adt_classrun~main.
@@ -116,6 +116,4 @@ CLASS zcl_create_nr_kunde08 IMPLEMENTATION.
 
 
   ENDMETHOD.
-
-
 ENDCLASS.

@@ -12,7 +12,7 @@ ENDCLASS.
 
 
 
-CLASS zcl_08_house IMPLEMENTATION.
+CLASS ZCL_08_HOUSE IMPLEMENTATION.
 
 
   METHOD if_oo_adt_classrun~main.

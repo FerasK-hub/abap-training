@@ -12,7 +12,7 @@ ENDCLASS.
 
 
 
-CLASS zcl_db_kun_bestell_full IMPLEMENTATION.
+CLASS ZCL_DB_KUN_BESTELL_FULL IMPLEMENTATION.
 
 
   METHOD if_oo_adt_classrun~main.

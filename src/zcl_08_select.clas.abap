@@ -12,7 +12,7 @@ ENDCLASS.
 
 
 
-CLASS zcl_08_select IMPLEMENTATION.
+CLASS ZCL_08_SELECT IMPLEMENTATION.
 
 
   METHOD if_oo_adt_classrun~main.

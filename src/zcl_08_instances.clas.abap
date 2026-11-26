@@ -12,7 +12,7 @@ ENDCLASS.
 
 
 
-CLASS zcl_08_instances IMPLEMENTATION.
+CLASS ZCL_08_INSTANCES IMPLEMENTATION.
 
 
   METHOD if_oo_adt_classrun~main.
