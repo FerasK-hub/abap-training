@@ -1,0 +1,31 @@
+projection implementation in class ZBP_C_KUNDE08 unique;
+strict ( 2 );
+extensible;
+use draft;
+use side effects;
+define behavior for ZC_BESTELLUNG08000 alias ZcBestellung08000
+extensible
+{
+  use update;
+  use delete;
+
+  use association _KUNDE { with draft; }
+
+}
+
+define behavior for ZC_KUNDE08000 alias ZcKunde08000
+extensible
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _BESTELLUNGEN { create; with draft; }
+
+}

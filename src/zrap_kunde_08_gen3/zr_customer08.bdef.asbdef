@@ -1,0 +1,72 @@
+managed implementation in class zbp_r_customer08 unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_CUSTOMER08
+persistent table z08_customer
+draft table z08_customer_d
+lock master
+total etag LastChangedAt
+authorization master ( instance )
+etag master LocalLastChangedAt
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) CustomerUuid;
+
+  field ( readonly ) LastChangedAt,
+  LocalLastChangedAt;
+
+
+  association _Bestellungen { create; with draft; }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for z08_customer corresponding
+    {
+      CustomerUuid       = customer_uuid;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedBy      = last_changed_by;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+
+}
+
+define behavior for ZR_BESTELLUNG08
+persistent table z08_bestel08
+draft table z08_bestel08_d
+lock dependent by _Kunde
+authorization dependent by _Kunde
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+
+
+
+  field ( numbering : managed, readonly ) Bstnr;
+
+  field ( readonly ) CustomerUuid,
+  LocalLastChangedAt;
+
+  association _Kunde { with draft; }
+
+  mapping for z08_bestel08 corresponding
+    {
+      CustomerUuid       = customer_uuid;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedBy      = last_changed_by;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+
+}

@@ -1,0 +1,12 @@
+@EndUserText: {
+  label: 'Service-Definition für ZC_KUNDE08000'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_KUNDE08000'
+  }
+}
+define service ZUI_KUNDE08_O4 provider contracts odata_v4_ui {
+  expose ZC_KUNDE08000;
+  expose ZC_BESTELLUNG08000;
+}
